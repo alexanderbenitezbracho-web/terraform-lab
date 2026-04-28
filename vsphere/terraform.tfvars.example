@@ -1,0 +1,36 @@
+vsphere_server       = "vcenter.midominio.local"
+vsphere_user         = "administrator@vsphere.local"
+vsphere_password     = "CAMBIAR_ESTE_PASSWORD"
+allow_unverified_ssl = true
+
+# Debe coincidir con el nombre exacto en vCenter
+# Ejemplo: "DC01"
+datacenter_name = "DC01"
+
+# Lista de VMs a consultar
+vm_names = [
+  "vm-app-01",
+  "vm-db-01"
+]
+
+# ------------------------------------------------------------
+# Opcional: operacion de encendido/apagado via terraform_data + govc
+# Requiere tener instalado govc en el host donde corre Terraform.
+# target_power_action: "on" o "off" (una sola VM)
+# vm_power_actions: mapa VM -> accion (multiples VMs)
+# ------------------------------------------------------------
+# target_vm_name      = "vm-app-01"
+# target_power_action = "off"
+#
+# vm_power_actions = {
+#   "bastion-abenitez-nexusocp" = "on"
+#   "vm-app-01"                 = "off"
+#   "vm-db-01"                  = "off"
+# }
+# power_execution_id = "2026-04-28-morning"
+#
+# Nota:
+# - Preferir vm_power_actions para operar multiples VMs.
+# - Cambiar power_execution_id en cada corrida programada fuerza una nueva ejecucion.
+# - Si plan muestra "No changes" y queres reintentar una VM:
+#   terraform apply -replace='terraform_data.vm_power_action["vm-app-01"]'
